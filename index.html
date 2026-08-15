@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Four Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+
+    <main class="game-container">
+        <section class="game-card">
+            <div class="badge">🎮 Strategy • Chaos • Bragging Rights</div>
+            <h1>Connect Four</h1>
+            <p class="rules">
+                Line up four discs of the same color vertically, horizontally, or diagonally before your opponent does.
+            </p>
+            <p class="instructions">Click any column to drop your disc. The first player to connect four wins the bragging rights.</p>
+
+            <div class="status-bar">
+                <div id="player" class="player-pill">Current Player: Red</div>
+                <button id="restartBtn" type="button">Restart Game</button>
+            </div>
+
+            <p id="message" class="message">🔴 Red's turn — time to cause mild chaos.</p>
+
+            <div class="legend">
+                <span><span class="dot red"></span> Red</span>
+                <span><span class="dot yellow"></span> Yellow</span>
+            </div>
+
+            <div id="board" aria-label="Connect Four board"></div>
+
+            <p class="hint">💡 Tip: The board loves dramatic comebacks, especially from the yellow side.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

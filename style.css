@@ -1,0 +1,228 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff1f7 0%, #e6f0ff 45%, #fff7d6 100%);
+    color: #2b2f4f;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(8px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.orb-one {
+    width: 220px;
+    height: 220px;
+    background: #ff7aa2;
+    top: -40px;
+    left: -60px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.orb-two {
+    width: 260px;
+    height: 260px;
+    background: #72b0ff;
+    right: -70px;
+    bottom: -40px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(18px) scale(1.04); }
+}
+
+.game-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.game-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 30px;
+    padding: 28px 24px 32px;
+    box-shadow: 0 20px 60px rgba(82, 96, 180, 0.22);
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.is-yellow-turn .game-card {
+    box-shadow: 0 20px 60px rgba(241, 173, 16, 0.25);
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffe3f0, #e7f2ff);
+    color: #5a4bc7;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+h1 {
+    margin: 0 0 10px;
+    color: #4b3ee6;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.03em;
+}
+
+.rules,
+.instructions,
+.message,
+.hint {
+    margin: 8px auto 0;
+    max-width: 660px;
+    line-height: 1.6;
+}
+
+.rules,
+.instructions {
+    color: #5d648f;
+    font-size: 1rem;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 10px;
+    flex-wrap: wrap;
+}
+
+.player-pill {
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 10px 16px;
+    border-radius: 999px;
+    min-width: 180px;
+    background: linear-gradient(135deg, #fff1f7, #e8eeff);
+    color: #3d3f67;
+    box-shadow: inset 0 0 0 1px rgba(133, 144, 220, 0.14);
+}
+
+#restartBtn {
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6757ff 0%, #3e2dd0 100%);
+    color: white;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(94, 76, 242, 0.26);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#restartBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(94, 76, 242, 0.32);
+}
+
+.message {
+    font-weight: 800;
+    color: #4e4d83;
+    min-height: 28px;
+    font-size: 1.03rem;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 10px 0 0;
+    color: #5b5b7d;
+    font-weight: 600;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.dot.red {
+    background: #ff5c7d;
+}
+
+.dot.yellow {
+    background: #ffd24d;
+}
+
+#board {
+    width: min(100%, 490px);
+    margin: 20px auto 12px;
+    display: grid;
+    gap: 7px;
+    padding: 14px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #1c2f8f, #0d1a5c);
+    box-shadow: inset 0 4px 16px rgba(255, 255, 255, 0.16), 0 16px 36px rgba(12, 22, 74, 0.28);
+}
+
+.cell {
+    width: min(100%, 64px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f8f9ff;
+    border: 2px solid #d7ddf7;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    cursor: pointer;
+}
+
+.cell:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+}
+
+.cell.red {
+    background: linear-gradient(135deg, #ff6a6a, #ff3b5d);
+    box-shadow: inset 0 3px 7px rgba(255, 255, 255, 0.3);
+}
+
+.cell.yellow {
+    background: linear-gradient(135deg, #ffe06b, #ffc93c);
+    box-shadow: inset 0 3px 7px rgba(255, 255, 255, 0.3);
+}
+
+.hint {
+    font-size: 0.95rem;
+    color: #6d7198;
+    margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+    .game-card {
+        padding: 22px 16px 28px;
+    }
+
+    .cell {
+        width: 50px;
+    }
+
+    #board {
+        gap: 6px;
+        padding: 10px;
+    }
+}
